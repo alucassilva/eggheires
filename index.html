@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080a" />
+  <title>Toca-discos de memórias — Antônio & Silvyheires</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <audio id="musica" preload="none"></audio>
+
+  <div id="app">
+    <!-- 1. Abertura: capa de disco fechada -->
+    <section id="tela-capa" class="tela ativa" style="display: grid">
+      <div class="capa-wrap"><div class="disco"></div><div class="capa">
+        <div class="brilho"></div>
+        <div class="nomes">Antônio &amp; Silvyheires</div>
+        <div class="data-capa">04/02/2026</div>
+        <button id="btn-abrir-capa" class="aperte" type="button">
+          Toque para abrir
+        </button>
+      </div></div>
+    </section>
+
+    <!-- 2. Toca-discos com três lados (um por música) -->
+    <section id="tela-lados" class="tela">
+      <div class="tocadiscos">
+        <div class="deck"><div class="prato parado" id="prato">
+          <div class="etiqueta" id="etiqueta-disco">
+            <div class="etiqueta-titulo" id="etiqueta-titulo">—</div>
+            <div class="etiqueta-artista" id="etiqueta-artista">—</div>
+          </div>
+          <div class="centro"></div>
+        </div>
+        <div class="braco" id="braco">
+          <div class="braco-traco"></div>
+          <div class="agulha"></div>
+        </div>
+        </div>
+        <div class="lados" id="lista-lados"></div>
+        <button id="btn-carta" type="button">Ler a carta</button>
+      </div>
+    </section>
+
+    <!-- 3. Momentos: uma foto/vídeo por vez, quase tela inteira -->
+    <section id="tela-momentos" class="tela">
+      <div class="visualizador" id="visualizador">
+        <button id="btn-fechar-lado" type="button">Voltar aos discos</button>
+        <div class="palco">
+          <img id="midia-img" class="midia" alt="" />
+          <video id="midia-video" class="midia" playsinline muted loop autoplay></video>
+        </div>
+        <div class="rodape">
+          <div class="momento-data" id="momento-data"></div>
+          <div class="momento-legenda" id="momento-legenda"></div>
+          <div class="nav"><button id="btn-prev" type="button" aria-label="Anterior">‹</button>
+          <span id="indicador"></span>
+          <button id="btn-next" type="button" aria-label="Próximo">›</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Carta final -->
+    <section id="tela-carta" class="tela">
+      <button id="btn-voltar" type="button">Voltar aos discos</button>
+      <div class="carta">
+        <div class="envelope" id="envelope">
+          <div class="envelope-frente">
+            <div class="envelope-selo">★</div>
+            <div class="envelope-titulo">
+              Uma carta para você,<br />Silvyheires
+            </div>
+          </div>
+          <div class="flapa"></div>
+          <div class="papel" id="papel">
+            <div class="texto-carta" id="texto-carta"></div>
+            <div class="assinatura">Antônio</div>
+          </div>
+        </div>
+        <div class="dica-fechar">Toque para abrir a carta</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
